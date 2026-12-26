@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#132b3a"><title>Meu estudo • Guarda Municipal de Marabá</title>
+<style>
+:root{--bg:#f3f6f8;--ink:#172b3a;--muted:#607482;--line:#dce5ea;--blue:#176b87;--green:#18794e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#132b3a;color:white;padding:24px 18px 26px}.wrap{max-width:850px;margin:auto}
+h1{font-size:24px;margin:0 0 6px}header p{margin:0;color:#d6e4eb;font-size:14px}
+main{max-width:850px;margin:18px auto;padding:0 14px 36px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #19384a0a}
+.progressrow{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:650}
+.track{height:12px;background:#e8eef1;border-radius:99px;overflow:hidden;margin:12px 0 6px}#bar{height:100%;width:0;background:var(--green);transition:width .2s}
+.small{font-size:13px;color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+select,button{font:inherit;border-radius:10px;padding:10px 12px;border:1px solid var(--line);background:white;color:var(--ink)}
+button{cursor:pointer}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button.danger{color:#9b3434}
+.day{background:white;border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.daytop{padding:14px;display:flex;gap:12px;align-items:flex-start}
+.daytop input{width:22px;height:22px;accent-color:var(--green);flex:0 0 auto;margin-top:2px}
+.daytitle{font-weight:750}.subject{font-size:12px;color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.topic{font-weight:650;margin:3px 0 7px}ul{padding-left:20px;margin:7px 0 10px}li{margin:5px 0;font-size:14px}
+.ref{font-size:12px;color:var(--muted);margin-top:8px}
+details{border-top:1px solid var(--line);padding:10px 14px}summary{cursor:pointer;color:var(--blue);font-size:13px;font-weight:650}
+textarea{width:100%;min-height:62px;border:1px solid var(--line);border-radius:9px;padding:9px;font:14px system-ui;margin-top:8px}
+.done{background:#f2faf5;border-color:#c9e7d4}.done .daytitle{color:#18794e}
+.reviewitem{display:flex;gap:10px;align-items:flex-start;padding:8px 0}.reviewitem input{width:20px;height:20px;accent-color:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:650px){.daytop{padding:16px}}
+</style></head><body>
+<header><div class="wrap"><h1>Meu estudo • Guarda Municipal de Marabá</h1><p>Seu painel pessoal de estudos • até 1 hora por dia • prova em 24/01/2027</p></div></header>
+<main>
+<section class="panel">
+ <div class="progressrow"><span>Meu progresso</span><span id="count">0 de 27 dias</span></div>
+ <div class="track"><div id="bar"></div></div><div class="small" id="percent">0% concluído</div>
+ <div class="filters">
+  <select id="filter"><option value="Todos">Todas as matérias</option><option>Conhecimentos Específicos</option><option>Conhecimentos do Município</option><option>Língua Portuguesa</option><option>Matemática e Raciocínio Lógico</option><option>Informática</option></select>
+  <button id="showAll">Expandir conteúdos</button><button id="collapse">Recolher</button>
+ </div>
+</section>
+<section id="schedule"></section>
+<section class="panel" id="review">
+ <div class="subject">23 de janeiro • revisão final</div><h2 style="font-size:19px;margin:5px 0">Somente revisão — 60 minutos</h2>
+ <p class="small">Marque cada bloco depois de revisar. Não inclua conteúdo novo.</p>
+ <div id="reviewlist">
+ <label class="reviewitem"><input type="checkbox" data-review="r1"><span><b>00–20 min • Conhecimentos Específicos</b><br><span class="small">LIMPE, CO-FI-FO-MO-OB, direitos fundamentais, art. 144, Lei 13.022/2014, SUSP, legislação municipal e diferenças entre crimes.</span></span></label>
+ <label class="reviewitem"><input type="checkbox" data-review="r2"><span><b>20–30 min • Município</b><br><span class="small">Rios Tocantins e Itacaiúnas, população do Censo 2022, núcleos urbanos, história, castanha-do-pará, economia e clima.</span></span></label>
+ <label class="reviewitem"><input type="checkbox" data-review="r3"><span><b>30–40 min • Português</b><br><span class="small">Interpretação, crase, acentuação, concordância, regência, sujeito e predicado.</span></span></label>
+ <label class="reviewitem"><input type="checkbox" data-review="r4"><span><b>40–50 min • Matemática</b><br><span class="small">Bhaskara, regra de três, porcentagem, área, perímetro, juros simples e lógica.</span></span></label>
+ <label class="reviewitem"><input type="checkbox" data-review="r5"><span><b>50–60 min • Informática</b><br><span class="small">RAM x HD/SSD, atalhos do Windows, fórmulas do Excel, internet/intranet e segurança da informação.</span></span></label>
+ </div>
+ <div class="small" id="reviewcount">0 de 5 blocos revisados</div>
+</section>
+<section class="panel"><b>Seus materiais de estudo</b><ul>
+<li>PDF 01 — Conhecimentos Específicos</li><li>PDF 02 — Conhecimentos do Município de Marabá</li><li>PDF 03 — Língua Portuguesa</li><li>PDF 04 — Matemática e Raciocínio Lógico</li><li>PDF 05 — Informática</li></ul>
+<p class="small">As referências de PDF e página aparecem dentro de cada dia do cronograma. Abra suas apostilas separadamente para estudar o conteúdo.</p>
+<button class="danger" id="reset">Zerar meu progresso</button>
+</section>
+<footer>O progresso fica salvo neste navegador, neste aparelho. Evite limpar os dados do navegador se quiser manter suas marcações.</footer>
+</main>
+<script>
+const days=[["2026-12-27", "27/12", "Conhecimentos Específicos", "Direito Administrativo — fundamentos", ["Estado, Governo e Administração Pública", "Administração direta e indireta", "Poderes Legislativo, Executivo e Judiciário", "Poderes hierárquico, disciplinar, regulamentar e de polícia"], "PDF 01 • página 3"], ["2026-12-28", "28/12", "Conhecimentos Específicos", "Direito Administrativo — princípios e atos", ["Princípios expressos: LIMPE", "Elementos dos atos: competência, finalidade, forma, motivo e objeto (CO-FI-FO-MO-OB)", "Atributos dos atos administrativos", "Anulação, revogação e convalidação"], "PDF 01 • página 3"], ["2026-12-29", "29/12", "Conhecimentos do Município", "Geografia de Marabá", ["Localização no sudeste do Pará e região de Carajás", "Rios Tocantins e Itacaiúnas; encontro dos rios e cheias", "População do Censo 2022: 266.536 habitantes"], "PDF 02 • página 2"], ["2026-12-30", "30/12", "Língua Portuguesa", "Interpretação de textos", ["Tema, ideia principal, tese e argumentos", "Informações explícitas e inferências", "Coesão, coerência e conectivos"], "PDF 03 • página 2"], ["2026-12-31", "31/12", "Conhecimentos Específicos", "Direito Constitucional — artigos 1º ao 5º", ["Fundamentos e objetivos da República", "Separação dos Poderes", "Direitos e garantias individuais", "Remédios constitucionais: habeas corpus, mandado de segurança, habeas data, mandado de injunção e ação popular"], "PDF 01 • página 4"], ["2027-01-01", "01/01", "Conhecimentos Específicos", "Constituição Federal — continuação", ["Art. 6º: direitos sociais; arts. 7º ao 11: direitos dos trabalhadores", "Arts. 14 ao 16: direitos políticos", "Arts. 18 ao 31: organização municipal", "Arts. 37 ao 41: Administração Pública; art. 144: Segurança Pública"], "PDF 01 • página 4"], ["2027-01-02", "02/01", "Informática", "Hardware e memória", ["CPU e suas funções", "RAM, ROM e memória cache", "HD e SSD; periféricos de entrada, saída e mistos", "Bit, byte e unidades de armazenamento"], "PDF 05 • página 2"], ["2027-01-03", "03/01", "Conhecimentos Específicos", "Direito Penal — parte geral", ["Arts. 13 ao 25 do Código Penal, conforme o edital", "Dolo e culpa; crime consumado e tentado", "Erro de tipo e erro de proibição", "Excludentes de ilicitude"], "PDF 01 • página 5"], ["2027-01-04", "04/01", "Conhecimentos Específicos", "Crimes contra pessoa, patrimônio e Administração", ["Homicídio, lesão corporal e crimes contra a honra", "Furto, roubo, extorsão e estelionato", "Crimes contra a dignidade sexual, conforme o edital", "Peculato, concussão, corrupção e prevaricação"], "PDF 01 • página 5"], ["2027-01-05", "05/01", "Matemática e Raciocínio Lógico", "Equações", ["Equação de 1º grau e sistemas", "Equação de 2º grau", "Discriminante (delta) e fórmula de Bhaskara"], "PDF 04 • página 2"], ["2027-01-06", "06/01", "Conhecimentos do Município", "História e ocupação territorial", ["Formação histórica de Marabá", "Importância da castanha-do-pará, navegação e comércio", "Marabá Pioneira, Nova Marabá, Cidade Nova, São Félix e Morada Nova"], "PDF 02 • página 3"], ["2027-01-07", "07/01", "Conhecimentos Específicos", "Processo Penal", ["Inquérito policial", "Provas, provas ilícitas e corpo de delito", "Cadeia de custódia", "Busca e apreensão e prisão em flagrante"], "PDF 01 • página 5"], ["2027-01-08", "08/01", "Conhecimentos Específicos", "Legislação das Guardas Municipais", ["Lei 13.022/2014: princípios, competências e atuação preventiva", "Lei 13.675/2018: Sistema Único de Segurança Pública (SUSP)", "Legislação municipal de criação e organização da Guarda Municipal de Marabá"], "PDF 01 • página 6"], ["2027-01-09", "09/01", "Língua Portuguesa", "Ortografia, acentuação e crase", ["Divisão silábica e classificação das palavras quanto à tonicidade", "Regras de acentuação", "Uso da crase e teste de substituição pelo masculino"], "PDF 03 • página 3"], ["2027-01-10", "10/01", "Conhecimentos Específicos", "Legislação especial — parte 1", ["Lei 11.343/2006: Lei de Drogas; diferença entre usuário e tráfico", "Lei 7.716/1989: crimes resultantes de preconceito", "ECA: proteção integral e assuntos indicados no edital"], "PDF 01 • página 6"], ["2027-01-11", "11/01", "Informática", "Windows e pacote Office", ["Arquivos, pastas e atalhos do Windows", "Word e PowerPoint: funções básicas", "Excel: SOMA, MÉDIA, MÁXIMO, MÍNIMO e SE", "Referências relativas e absolutas"], "PDF 05 • páginas 3 e 4"], ["2027-01-12", "12/01", "Conhecimentos Específicos", "Legislação especial — parte 2", ["Lei 10.826/2003: Estatuto do Desarmamento", "Decreto 11.615/2023", "Lei 11.340/2006: Maria da Penha", "Lei 13.869/2019: Abuso de Autoridade"], "PDF 01 • página 6"], ["2027-01-13", "13/01", "Conhecimentos do Município", "Economia, clima e cultura de Marabá", ["Economia e atividades produtivas", "Prefeitura e Câmara Municipal", "Clima, vegetação, patrimônio material e imaterial", "Cultura, turismo e bairros"], "PDF 02 • páginas 3 e 4"], ["2027-01-14", "14/01", "Conhecimentos Específicos", "Questões de fixação", ["Resolver questões do PDF sem consultar o gabarito", "Conferir as respostas e entender cada erro", "Anotar os assuntos que ainda causam dúvida"], "PDF 01 • páginas 7 a 9"], ["2027-01-15", "15/01", "Língua Portuguesa", "Gramática e sintaxe", ["Classes de palavras", "Sujeito e predicado", "Concordância verbal e nominal", "Regência verbal e nominal; colocação pronominal"], "PDF 03 • páginas 4 e 5"], ["2027-01-16", "16/01", "Matemática e Raciocínio Lógico", "Matemática aplicada", ["Área e perímetro", "Regra de três simples e composta", "Porcentagem, descontos e juros simples", "Tabelas, gráficos e raciocínio lógico"], "PDF 04 • páginas 3 a 5"], ["2027-01-17", "17/01", "Conhecimentos Específicos", "Revisão — Administrativo e Constitucional", ["LIMPE e CO-FI-FO-MO-OB", "Anulação x revogação", "Arts. 1º ao 5º, direitos fundamentais", "Art. 144 e Guardas Municipais"], "PDF 01 • páginas 3 e 4"], ["2027-01-18", "18/01", "Conhecimentos Específicos", "Revisão — Penal e Processo Penal", ["Dolo e culpa; crime consumado e tentado", "Furto x roubo", "Peculato x concussão x corrupção", "Inquérito, provas e prisão em flagrante"], "PDF 01 • página 5"], ["2027-01-19", "19/01", "Conhecimentos Específicos", "Revisão — legislação", ["Lei 13.022/2014 e Lei 13.675/2018", "ECA e Lei de Drogas", "Maria da Penha e Estatuto do Desarmamento", "Abuso de Autoridade e legislação municipal"], "PDF 01 • página 6"], ["2027-01-20", "20/01", "Conhecimentos do Município", "Questões e memorização de Marabá", ["Resolver as questões da apostila", "Rever população, rios e núcleos urbanos", "Repassar história, economia, clima e cultura"], "PDF 02 • páginas 5 a 7"], ["2027-01-21", "21/01", "Conhecimentos Específicos", "Simulado de Conhecimentos Específicos", ["Resolver questões sem consultar o material", "Priorizar legislação, Penal e Constitucional", "Conferir o gabarito e revisar os erros"], "PDF 01 • páginas 7 a 9"], ["2027-01-22", "22/01", "Conhecimentos Específicos", "Consolidação final", ["Repassar os pontos difíceis de legislação", "Memorizar princípios, artigos e conceitos-chave", "Rever diferenças entre crimes e competências das Guardas"], "PDF 01 • revisão geral"]];
+const key='gmmaraba_tracker_v1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){state={}}
+const schedule=document.getElementById('schedule');
+function save(){localStorage.setItem(key,JSON.stringify(state));update()}
+function update(){
+ const done=days.filter(d=>state[d[0]]).length;
+ document.getElementById('count').textContent=done+' de '+days.length+' dias';
+ document.getElementById('percent').textContent=Math.round(done/days.length*100)+'% concluído';
+ document.getElementById('bar').style.width=(done/days.length*100)+'%';
+ const r=document.querySelectorAll('[data-review]');
+ const rc=[...r].filter(x=>state[x.dataset.review]).length;
+ document.getElementById('reviewcount').textContent=rc+' de 5 blocos revisados';
+}
+function render(){
+ const filter=document.getElementById('filter').value;
+ schedule.innerHTML='';
+ days.forEach(d=>{
+  if(filter!=='Todos'&&d[2]!==filter)return;
+  const el=document.createElement('article');el.className='day'+(state[d[0]]?' done':'');
+  const top=document.createElement('div');top.className='daytop';
+  const check=document.createElement('input');check.type='checkbox';check.checked=!!state[d[0]];check.setAttribute('aria-label','Concluir '+d[1]);
+  check.addEventListener('change',()=>{state[d[0]]=check.checked;save();render()});
+  const content=document.createElement('div');content.style.flex='1';
+  const sub=document.createElement('div');sub.className='subject';sub.textContent=d[2];
+  const title=document.createElement('div');title.className='topic';title.textContent=d[1]+' • '+d[3];
+  const list=document.createElement('ul');d[4].forEach(t=>{const li=document.createElement('li');li.textContent=t;list.appendChild(li)});
+  const ref=document.createElement('div');ref.className='ref';ref.textContent=d[5];
+  content.append(sub,title,list,ref);top.append(check,content);el.append(top);
+  const det=document.createElement('details');const sum=document.createElement('summary');sum.textContent='Anotações deste dia';
+  const note=document.createElement('textarea');note.placeholder='Anote dúvidas ou pontos para revisar...';note.value=state['note_'+d[0]]||'';
+  note.addEventListener('input',()=>{state['note_'+d[0]]=note.value;localStorage.setItem(key,JSON.stringify(state))});
+  det.append(sum,note);el.append(det);schedule.append(el);
+ });
+ update();
+}
+document.getElementById('filter').addEventListener('change',render);
+document.getElementById('showAll').onclick=()=>document.querySelectorAll('details').forEach(x=>x.open=true);
+document.getElementById('collapse').onclick=()=>document.querySelectorAll('details').forEach(x=>x.open=false);
+document.querySelectorAll('[data-review]').forEach(x=>{x.checked=!!state[x.dataset.review];x.addEventListener('change',()=>{state[x.dataset.review]=x.checked;save()})});
+document.getElementById('reset').onclick=()=>{if(confirm('Tem certeza de que deseja apagar todas as marcações e anotações?')){state={};save();document.querySelectorAll('[data-review]').forEach(x=>x.checked=false);render()}};
+render();update();
+</script></body></html>
